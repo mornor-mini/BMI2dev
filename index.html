@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบคำนวณ BMI</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 30px; 
+            background: #f1f5f9; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 500px; 
+            margin: 60px auto; 
+        }
+        .box { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); 
+            text-align: center;
+        }
+        h3 { 
+            margin-top: 0; 
+            color: #1e293b; 
+            border-bottom: 2px solid #f1f5f9; 
+            padding-bottom: 12px; 
+            font-size: 22px;
+        }
+        input { 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 1.5px solid #cbd5e1; 
+            border-radius: 8px; 
+            width: 80%; 
+            font-size: 15px; 
+            outline: none;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #10b981;
+        }
+        button { 
+            background: #10b981; 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            width: 80%;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        button:hover { 
+            background: #059669; 
+        }
+        .result { 
+            margin-top: 20px; 
+            padding: 14px; 
+            background: #f8fafc; 
+            border-left: 5px solid #10b981; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            font-size: 16px;
+            text-align: left;
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+        <div class="box">
+            <h3>โปรแกรมคำนวณค่า BMI</h3>
+            
+            <input type="text" id="weight" placeholder="น้ำหนักของคุณ (kg)">
+            <input type="text" id="height" placeholder="ส่วนสูงของคุณ (cm หรือ m)">
+            
+            <button onclick="calculateBMI()">คำนวณ BMI</button>
+            
+            <div id="bmi-result" class="result">ผลลัพธ์จะแสดงตรงนี้</div>
+        </div>
+    </div>
+
+    <script>
+        async function calculateBMI() {
+            const w = document.getElementById('weight').value;
+            const h = document.getElementById('height').value;
+            const resultBox = document.getElementById('bmi-result');
+
+            try {
+                const res = await fetch(`http://localhost:3000/api/bmi?weight=${w}&height=${h}`);
+                const data = await res.json();
+                
+                resultBox.style.display = "block"; 
+                
+                if (data.error) {
+                    resultBox.innerText = "null " + data.error;
+                    resultBox.style.borderLeftColor = "#ef4444"; 
+                } else {
+                    resultBox.innerText = ` ค่า BMI: ${data.BMI} \n ผลลัพธ์: ${data.Status}`;
+                    resultBox.style.borderLeftColor = "#10b981"; 
+                }
+            } catch (err) {
+                console.error(err);
+                resultBox.style.display = "block";
+                resultBox.innerText = "null ไม่สามารถเชื่อมต่อกับ Server พอร์ต 3000 ได้";
+                resultBox.style.borderLeftColor = "#ef4444";
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
